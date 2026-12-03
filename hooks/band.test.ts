@@ -11,6 +11,7 @@ import {
   isInteractive,
   isUptick,
   labelOf,
+  routeOf,
   sawbuckText,
   withoutLabel,
 } from './band'
@@ -64,6 +65,16 @@ test('the band keeps to one row: long texts cut first, then the last segments co
   expect(narrow.shown.length).toBe(1)
   expect(cells('\u{1F6A9} gamed')).toBe(8)
   expect(cut('abcdefghijklmnop', 10)).toBe('abcdefghi…')
+})
+
+test("a status line is kept as a segment, Sawbuck's dropped while its row folds in, and the band's own passed", async () => {
+  expect(routeOf('ci-line', 'bandbox', [], true)).toBe('keep')
+  expect(routeOf('sawbuck-reins', 'bandbox', [], true)).toBe('drop')
+  expect(routeOf('sawbuck-reins', 'bandbox', [], false)).toBe('keep')
+  expect(routeOf('bandbox', 'bandbox', [], true)).toBe('pass')
+  expect(routeOf('engine', 'bandbox', [], true)).toBe('pass')
+  expect(routeOf('hook:Stop', 'bandbox', [], true)).toBe('pass')
+  expect(routeOf('ci-line', 'bandbox', ['ci-line'], true)).toBe('pass')
 })
 
 test('a row with something to press stays its own', async () => {

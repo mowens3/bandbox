@@ -45,6 +45,25 @@ export function isUptick(before: string | undefined, after: string): boolean {
   return now.length > was.length
 }
 
+/**
+ * What the band does with a status line, by the plugin that sent it: `pass` leaves it to be drawn as its own (bandbox's
+ * own, the engine's, a hidden plugin's), `drop` swallows it (Sawbuck's, while its segment is built from its value, so
+ * it isn't shown twice), `keep` makes it that plugin's segment.
+ */
+export function routeOf(
+  from: string,
+  self: string,
+  hide: readonly string[],
+  foldSawbuck: boolean,
+): 'pass' | 'drop' | 'keep' {
+  if (from === self || from === 'engine' || from.startsWith('hook:') || hide.includes(from)) return 'pass'
+  if (from === SAWBUCK_PLUGIN && foldSawbuck) return 'drop'
+  return 'keep'
+}
+
+/** Sawbuck's mod's name: its segment is built from its own value, not its status line */
+export const SAWBUCK_PLUGIN = 'sawbuck-reins'
+
 /** A segment's label: the plugin's name less a -line, -status or -band at its end (deploy-line is deploy) */
 export function labelOf(plugin: string, labels: Record<string, string>): string {
   return labels[plugin] ?? plugin.replace(/-(line|status|band)$/, '')

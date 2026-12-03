@@ -44,7 +44,8 @@ In `/plugin`, under bandbox's options:
 - **Commands** you name (`commands`): like tmux's `#(command)`.
 - **Other plugins' status lines** (`$.ui.status`): a plugin above bandbox in Claude Code's chain is heard. List
   bandbox under `prependPlugins` in your settings to hear every plugin's.
-- **Sawbuck**, read from its own value: its plain row above the prompt folds into the band wherever bandbox sits.
+- **Sawbuck**, read from its own value: its plain row above the prompt folds into the band wherever bandbox sits,
+  and its status line, which says the same, isn't shown a second time.
 
 ## For plugin authors
 

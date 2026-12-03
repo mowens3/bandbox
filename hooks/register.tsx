@@ -10,6 +10,8 @@ import {
   isInteractive,
   isUptick,
   labelOf,
+  routeOf,
+  SAWBUCK_PLUGIN,
   sawbuckText,
   withoutLabel,
 } from './band'
@@ -23,7 +25,6 @@ const segments = atom({ plugin: 'bandbox', key: 'segments' } as const, {})
 const tick = atom({ plugin: 'bandbox', key: 'tick' } as const, 0)
 // Sawbuck's own value, read only (its mod writes it); its plain row folds into the band
 const SAWBUCK = { plugin: 'sawbuck-reins', key: 'summary' } as const
-const SAWBUCK_PLUGIN = 'sawbuck-reins'
 const TICK_MS = 250
 // Until when a segment is green: the band redraws until then, and rests after (a reload starts this over)
 let flashUntil = 0
@@ -158,12 +159,13 @@ export const register: Register = (on, options) => {
   const c = configOf(options)
   const { look, labels, hide, placement, foldSawbuck } = c
 
-  // Every other plugin's status line becomes its segment, and isn't drawn as a line of its own
+  // Every other plugin's status line becomes its segment, and isn't drawn as a line of its own. Sawbuck's is swallowed
+  // while its row folds in: its segment comes from its value, and its line would say the same thing a second time.
   on('ui.status', async ($, e, next) => {
     const from = next.origin.plugin
-    if (from === $.plugin.name || from === 'engine' || from.startsWith('hook:') || hide.includes(from)) {
-      return next(e)
-    }
+    const route = routeOf(from, $.plugin.name, hide, foldSawbuck)
+    if (route === 'pass') return next(e)
+    if (route === 'drop') return { value: undefined }
     const label = labelOf(from, labels)
     const text = e.text === undefined ? '' : withoutLabel((e.text.split('\n')[0] ?? '').trim(), label)
     await keep($, c, from, text)

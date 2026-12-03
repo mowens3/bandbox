@@ -1,6 +1,6 @@
 {
   "name": "bandbox",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "One horizontal band for every plugin's status: each plugin's status line becomes a segment of one row above the prompt, grey at rest, green when something goes up",
   "license": "MIT",
   "types": "./types/index.d.ts",
