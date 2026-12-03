@@ -1,0 +1,106 @@
+{
+  "name": "bandbox",
+  "version": "0.1.0",
+  "description": "One horizontal band for every plugin's status: each plugin's status line becomes a segment of one row above the prompt, grey at rest, green when something goes up",
+  "license": "MIT",
+  "types": "./types/index.d.ts",
+  "userConfig": {
+    "placement": {
+      "type": "string",
+      "title": "Where the band goes",
+      "description": "band: one row above the prompt, in colour. hint: no row at all, the segments at the end of the hint line under the prompt, plain.",
+      "options": [
+        "band",
+        "hint"
+      ],
+      "default": "band"
+    },
+    "animation": {
+      "type": "string",
+      "title": "When something goes up",
+      "description": "fade: green, then back to grey. pulse: green and bright green in turn. none: green, then grey at once.",
+      "options": [
+        "fade",
+        "pulse",
+        "none"
+      ],
+      "default": "fade"
+    },
+    "flashSeconds": {
+      "type": "string",
+      "title": "How long it stays green",
+      "description": "Seconds a segment shows green after something in it goes up (60 at most).",
+      "default": "6"
+    },
+    "idleColor": {
+      "type": "string",
+      "title": "Colour at rest",
+      "description": "A hex colour for a segment with nothing new. Dark grey by default.",
+      "default": "#6e7681"
+    },
+    "upColor": {
+      "type": "string",
+      "title": "Colour on an uptick",
+      "description": "A hex colour for a segment whose count just went up.",
+      "default": "#3fb950"
+    },
+    "separator": {
+      "type": "string",
+      "title": "Between segments",
+      "description": "What stands between two segments.",
+      "default": " │ "
+    },
+    "order": {
+      "type": "string",
+      "title": "Order",
+      "description": "Plugins or labels to show first, in this order, comma-separated (for example: sawbuck-reins, ci). The rest follow as they came.",
+      "default": "sawbuck-reins"
+    },
+    "hide": {
+      "type": "string",
+      "title": "Leave out",
+      "description": "Plugins or labels the band leaves out, comma-separated; their status lines stay their own.",
+      "default": ""
+    },
+    "labels": {
+      "type": "string",
+      "title": "Labels",
+      "description": "A segment's label in place of its plugin's name, as plugin=label pairs (for example: sawbuck-reins=sawbuck). A name ending in -line, -status or -band loses that by itself.",
+      "default": "sawbuck-reins=sawbuck"
+    },
+    "sawbuck": {
+      "type": "string",
+      "title": "Fold in Sawbuck",
+      "description": "on: Sawbuck's plain row above the prompt becomes a segment of the band (a row with buttons stays its own). off: it stays a row.",
+      "options": [
+        "on",
+        "off"
+      ],
+      "default": "on"
+    },
+    "commands": {
+      "type": "string",
+      "title": "Commands",
+      "description": "Segments from commands, as label=command pairs, comma-separated; {session} is this session's id (for example: ci=./scripts/ci-status {session}). Each runs with no shell; its first line is the segment, and a failure shows nothing. Run as the session starts, as each turn ends, and every so often (below).",
+      "default": ""
+    },
+    "commandSeconds": {
+      "type": "string",
+      "title": "Commands, how often",
+      "description": "Seconds between runs of the commands while the session is open (10 at least).",
+      "default": "120"
+    }
+  },
+  "author": {
+    "name": "Matt Owens",
+    "url": "https://github.com/mowens3"
+  },
+  "homepage": "https://github.com/mowens3/bandbox",
+  "repository": "https://github.com/mowens3/bandbox",
+  "keywords": [
+    "status",
+    "band",
+    "statusline",
+    "mod"
+  ]
+}

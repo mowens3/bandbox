@@ -1,0 +1,13 @@
+{
+  "name": "bandbox",
+  "owner": {
+    "name": "Matt Owens"
+  },
+  "plugins": [
+    {
+      "name": "bandbox",
+      "source": "./",
+      "description": "One horizontal band for every plugin's status: each plugin's status line becomes a segment of one row above the prompt, grey at rest, green when something goes up"
+    }
+  ]
+}
